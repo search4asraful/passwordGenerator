@@ -32,18 +32,19 @@
     <meta name="twitter:creator" content="@yourtwitterhandle" />
     
     <!-- Favicon and app icons -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
     <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="mask-icon" href="images/safari-pinned-tab.svg" color="#6366f1" />
-    <meta name="msapplication-TileColor" content="#6366f1" />
-    <meta name="theme-color" content="#0f172a" />
+    <link rel="mask-icon" href="images/safari-pinned-tab.svg" color="#4f6d5e" />
+    <meta name="msapplication-TileColor" content="#4f6d5e" />
+    <meta name="theme-color" content="#f6f2ea" />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -79,124 +80,146 @@
     }
     </script>
     
+    <script>
+        (function () {
+            var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
+            if (t === "linen" || t === "mist" || t === "dusk") document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <div class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
-    </div>
-    
-    <div class="container">
-        <header class="card">
-            <h1>Password Generator</h1>
-            <p class="subtitle">Create strong and secure passwords to keep your accounts safe</p>
-            
-            <section class="password-display" aria-label="Generated password">
-                <input type="text" class="password-input" id="password" placeholder="Generate a password" readonly aria-label="Generated password">
-                <button class="copy-btn" id="copyBtn" aria-label="Copy password">
-                    <i class="far fa-copy" aria-hidden="true"></i>
+    <div class="page-shell">
+        <div class="top-bar">
+            <div class="theme-switcher" role="group" aria-label="Color scheme">
+                <button type="button" class="theme-chip active" data-theme="linen" aria-pressed="true">
+                    <span class="swatch swatch-linen" aria-hidden="true"></span>
+                    Linen
                 </button>
-                <div class="copy-notification" id="copyNotification" role="status" aria-live="polite">Copied to clipboard!</div>
-            </section>
-            
-            <div class="strength-meter" aria-label="Password strength">
-                <div class="strength-meter-fill" id="strengthMeter" aria-hidden="true"></div>
-            </div>
-            <div class="strength-text" id="strengthText" aria-live="polite"></div>
-            
-            <section class="options-section" aria-label="Password options">
-                <h2 class="section-title">
-                    <i class="fas fa-sliders-h" aria-hidden="true"></i>
-                    Customization Options
-                </h2>
-                
-                <div class="length-control">
-                    <label for="length" class="length-label">Password Length: <span id="lengthValue">12</span></label>
-                    <input type="number" class="length-input" id="length" min="6" max="32" value="12" aria-describedby="lengthDescription">
-                </div>
-                
-                <input type="range" class="length-slider" id="lengthSlider" min="6" max="32" value="12" aria-label="Password length slider">
-                <div id="lengthDescription" class="visually-hidden">Adjust the length of your password between 6 and 32 characters</div>
-                
-                <div class="options-grid">
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="uppercase" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-font option-icon" aria-hidden="true"></i>
-                            Uppercase (ABC)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="lowercase" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-font option-icon" aria-hidden="true"></i>
-                            Lowercase (abc)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="numbers" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-hashtag option-icon" aria-hidden="true"></i>
-                            Numbers (123)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="symbols" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-asterisk option-icon" aria-hidden="true"></i>
-                            Symbols (#$&)
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <button class="generate-btn" id="generateBtn">
-                <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                Generate Password
-            </button>
-        </header>
-        
-        <section class="history-section" aria-label="Password history">
-            <div class="history-header">
-                <h2 class="history-title">
-                    <i class="fas fa-history" aria-hidden="true"></i>
-                    Password History
-                </h2>
-                <button class="clear-btn" id="clearHistory" aria-label="Clear password history">
-                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                    Clear
+                <button type="button" class="theme-chip" data-theme="mist" aria-pressed="false">
+                    <span class="swatch swatch-mist" aria-hidden="true"></span>
+                    Mist
+                </button>
+                <button type="button" class="theme-chip" data-theme="dusk" aria-pressed="false">
+                    <span class="swatch swatch-dusk" aria-hidden="true"></span>
+                    Dusk
                 </button>
             </div>
-            <div class="password-list" id="passwordList" aria-live="polite"></div>
-        </section>
-    </div>
-    
-    <footer>
-        <p>Created with ❤️ by <a href="https://www.facebook.com/search4asraful">Md Asraful Islam</a></p>
-        <div class="social-links">
-            <a href="https://github.com/search4asraful" title="GitHub" aria-label="GitHub profile">
-                <i class="fab fa-github" aria-hidden="true"></i>
-            </a>
-            <a href="https://www.facebook.com/search4asraful" title="Facebook" aria-label="Facebook profile">
-                <i class="fab fa-facebook-f" aria-hidden="true"></i>
-            </a>
         </div>
-    </footer>
+
+        <main class="editorial-sheet">
+            <header class="sheet-header">
+                <h1>Password Generator</h1>
+                <p class="subtitle">Create strong and secure passwords to keep your accounts safe</p>
+            </header>
+
+            <section class="specimen-block" aria-label="Generated password">
+                <div class="password-display">
+                    <input type="text" class="password-input" id="password" placeholder="Generate a password" readonly aria-label="Generated password">
+                    <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy password">
+                        <i class="far fa-copy" aria-hidden="true"></i>
+                        <span>Copy</span>
+                    </button>
+                    <div class="copy-notification" id="copyNotification" role="status" aria-live="polite">Copied to clipboard!</div>
+                </div>
+
+                <div class="strength-row">
+                    <div class="strength-meter" aria-label="Password strength">
+                        <div class="strength-meter-fill" id="strengthMeter" aria-hidden="true"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText" aria-live="polite">Strong</span>
+                </div>
+            </section>
+
+            <div class="editorial-grid">
+                <section class="options-section" aria-label="Password options">
+                    <h2 class="section-title">Customization Options</h2>
+
+                    <div class="length-block">
+                        <div class="length-control">
+                            <label for="length" class="length-label">Password Length</label>
+                            <div class="length-stepper">
+                                <button type="button" class="stepper-btn" id="lengthDecrease" aria-label="Decrease password length">−</button>
+                                <input type="number" class="length-input" id="length" min="6" max="32" value="12" aria-describedby="lengthDescription">
+                                <button type="button" class="stepper-btn" id="lengthIncrease" aria-label="Increase password length">+</button>
+                            </div>
+                        </div>
+
+                        <input type="range" class="length-slider" id="lengthSlider" min="6" max="32" value="12" aria-label="Password length slider">
+                        <div class="length-ticks" aria-hidden="true">
+                            <button type="button" class="length-tick" data-length="6">6</button>
+                            <button type="button" class="length-tick" data-length="12">12</button>
+                            <button type="button" class="length-tick" data-length="16">16</button>
+                            <button type="button" class="length-tick" data-length="24">24</button>
+                            <button type="button" class="length-tick" data-length="32">32</button>
+                        </div>
+                        <div id="lengthDescription" class="visually-hidden">Adjust the length of your password between 6 and 32 characters</div>
+                    </div>
+
+                    <div class="options-grid">
+                        <label class="option-item" for="uppercase">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Uppercase (ABC)</span>
+                        </label>
+
+                        <label class="option-item" for="lowercase">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Lowercase (abc)</span>
+                        </label>
+
+                        <label class="option-item" for="numbers">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="numbers" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Numbers (123)</span>
+                        </label>
+
+                        <label class="option-item" for="symbols">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="symbols" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Symbols (#$&)</span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="generate-btn" id="generateBtn">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                        <span>Generate Password</span>
+                    </button>
+                </section>
+
+                <aside class="history-section" aria-label="Password history">
+                    <div class="history-header">
+                        <h2 class="history-title">Password History</h2>
+                        <button type="button" class="clear-btn" id="clearHistory" aria-label="Clear password history">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="password-list" id="passwordList" aria-live="polite"></div>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="colophon">
+            <p>Created with ❤️ by <a href="https://www.facebook.com/search4asraful">Md Asraful Islam</a></p>
+            <div class="social-links">
+                <a href="https://github.com/search4asraful" title="GitHub" aria-label="GitHub profile">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/search4asraful" title="Facebook" aria-label="Facebook profile">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                </a>
+            </div>
+        </footer>
+    </div>
 
     <script src="./js/script.js"></script>
 </body>
