@@ -296,6 +296,49 @@ function checkPasswordStrength(password) {
   }
 }
 
+// Smooth FAQ accordion transitions
+document.querySelectorAll(".faq-item").forEach((details) => {
+  const summary = details.querySelector("summary");
+  const content = details.querySelector(".faq-content");
+  if (!summary || !content) return;
+
+  let closeTimer = null;
+
+  if (details.open) {
+    details.classList.add("is-expanded");
+  }
+
+  summary.addEventListener("click", (e) => {
+    e.preventDefault();
+    clearTimeout(closeTimer);
+
+    if (details.open && details.classList.contains("is-expanded")) {
+      details.classList.remove("is-expanded");
+      const onEnd = (ev) => {
+        if (ev.target !== content || ev.propertyName !== "grid-template-rows") return;
+        content.removeEventListener("transitionend", onEnd);
+        if (!details.classList.contains("is-expanded")) {
+          details.open = false;
+        }
+      };
+      content.addEventListener("transitionend", onEnd);
+      closeTimer = setTimeout(() => {
+        content.removeEventListener("transitionend", onEnd);
+        if (!details.classList.contains("is-expanded")) {
+          details.open = false;
+        }
+      }, 300);
+    } else {
+      details.open = true;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          details.classList.add("is-expanded");
+        });
+      });
+    }
+  });
+});
+
 // Initialize length UI and generate initial password
 setLength(lengthInput.value, { generate: false });
 generatePassword({ addToHistory: true });
