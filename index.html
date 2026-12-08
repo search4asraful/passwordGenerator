@@ -3,70 +3,78 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Free Password Generator | Create Strong & Secure Passwords Instantly</title>
-    
-    <!-- Meta tags for SEO -->
-    <meta name="description" content="Generate strong, secure passwords instantly with our free password generator. Customize length, characters, and create unhackable passwords for all your accounts.">
-    <meta name="keywords" content="password generator, strong password, secure password, create password, random password, password manager, online security, cyber security">
-    <meta name="author" content="Md Asraful Islam">
-    <meta name="robots" content="index, follow">
+    <title>Free Password Generator — Strong &amp; Secure Random Passwords</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="description" content="Generate strong, random passwords locally in your browser using Web Crypto. Customize length (6–32), letters, numbers, and symbols—free with zero tracking." />
+    <meta name="keywords" content="password generator, strong password generator, random password generator, secure password, create strong password, online password generator" />
+    <meta name="author" content="Md Asraful Islam" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://secure-password.vercel.app/" />
-    
-    <!-- Open Graph tags for social sharing -->
+
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free Password Generator | Create Strong & Secure Passwords Instantly" />
-    <meta property="og:description" content="Generate strong, secure passwords instantly with our free password generator. Customize length, characters, and create unhackable passwords for all your accounts." />
+    <meta property="og:title" content="Free Password Generator — Strong &amp; Secure Random Passwords" />
+    <meta property="og:description" content="Generate strong, random passwords locally in your browser using Web Crypto. Customize length (6–32), uppercase, lowercase, numbers, and symbols." />
     <meta property="og:url" content="https://secure-password.vercel.app/" />
     <meta property="og:site_name" content="Password Generator" />
     <meta property="og:image" content="https://secure-password.vercel.app/images/siteThumbnail.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/webp" />
-    
-    <!-- Twitter Card tags -->
+    <meta property="og:image:alt" content="Free Password Generator interface preview" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Password Generator | Create Strong & Secure Passwords Instantly" />
-    <meta name="twitter:description" content="Generate strong, secure passwords instantly with our free password generator. Customize length, characters, and create unhackable passwords for all your accounts." />
-    <meta name="twitter:image" content="https://yourwebsite.com/images/siteThumbnail.webp" />
-    <meta name="twitter:creator" content="@yourtwitterhandle" />
-    
-    <!-- Favicon and app icons -->
+    <meta name="twitter:title" content="Free Password Generator — Strong &amp; Secure Random Passwords" />
+    <meta name="twitter:description" content="Generate strong, random passwords locally in your browser using Web Crypto. Free, fast, and private." />
+    <meta name="twitter:image" content="https://secure-password.vercel.app/images/siteThumbnail.webp" />
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
     <link rel="icon" href="images/favicon-16x16.png" type="image/png" sizes="16x16" />
     <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="mask-icon" href="images/safari-pinned-tab.svg" color="#6366f1" />
-    <meta name="msapplication-TileColor" content="#6366f1" />
-    <meta name="theme-color" content="#0f172a" />
-    
+    <link rel="mask-icon" href="images/favicon.svg" color="#4f6d5e" />
+    <link rel="manifest" href="images/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#4f6d5e" />
+    <meta name="theme-color" content="#f6f2ea" />
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Structured Data (JSON-LD) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data: WebApplication -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Password Generator",
-        "url": "https://yourwebsite.com/password-generator",
-        "description": "Generate strong, secure passwords instantly with our free password generator. Customize length, characters, and create unhackable passwords for all your accounts.",
+        "url": "https://secure-password.vercel.app/",
+        "description": "Generate strong, random passwords locally in your browser using Web Crypto. Customize length, letters, numbers, and symbols for all your accounts.",
         "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Web Browser",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "softwareVersion": "2.0",
+        "screenshot": "https://secure-password.vercel.app/screenshots/linen-theme.png",
+        "featureList": [
+            "Cryptographic random password generation using Web Crypto API",
+            "Customizable length from 6 to 32 characters",
+            "Toggle uppercase, lowercase, numbers, and symbols",
+            "Real-time password strength indicator",
+            "Local browser password history with one-click copy"
+        ],
         "author": {
             "@type": "Person",
             "name": "Md Asraful Islam",
-            "url": "https://www.facebook.com/search4asraful"
-        },
-        "creator": {
-            "@type": "Person",
-            "name": "Md Asraful Islam",
-            "url": "https://www.facebook.com/search4asraful"
+            "url": "https://github.com/search4asraful",
+            "sameAs": [
+                "https://github.com/search4asraful",
+                "https://www.facebook.com/search4asraful"
+            ]
         },
         "offers": {
             "@type": "Offer",
@@ -74,130 +82,221 @@
             "priceCurrency": "USD"
         },
         "inLanguage": "en",
-        "isAccessibleForFree": true,
-        "keywords": "password generator, strong password, secure password, create password, random password, password manager, online security, cyber security"
+        "isAccessibleForFree": true
     }
     </script>
-    
-    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How does this password generator create random passwords?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Passwords are generated directly in your browser using the Web Crypto API (window.crypto.getRandomValues) with rejection sampling to avoid modulo bias."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are my generated passwords sent to a server or stored online?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Everything runs 100% client-side in your browser. Your recent 5 passwords are only saved locally in your own browser's localStorage and can be cleared anytime."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What password length and character types are recommended?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For most accounts, use at least 12 to 16 characters combining uppercase letters, lowercase letters, numbers, and symbols."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <script>
+        (function () {
+            var t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
+            if (t === "linen" || t === "mist" || t === "dusk") document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-    <div class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
-    </div>
-    
-    <div class="container">
-        <header class="card">
-            <h1>Password Generator</h1>
-            <p class="subtitle">Create strong and secure passwords to keep your accounts safe</p>
-            
-            <section class="password-display" aria-label="Generated password">
-                <input type="text" class="password-input" id="password" placeholder="Generate a password" readonly aria-label="Generated password">
-                <button class="copy-btn" id="copyBtn" aria-label="Copy password">
-                    <i class="far fa-copy" aria-hidden="true"></i>
+    <div class="page-shell">
+        <div class="top-bar">
+            <div class="theme-switcher" role="group" aria-label="Color scheme">
+                <button type="button" class="theme-chip active" data-theme="linen" aria-pressed="true">
+                    <span class="swatch swatch-linen" aria-hidden="true"></span>
+                    Linen
                 </button>
-                <div class="copy-notification" id="copyNotification" role="status" aria-live="polite">Copied to clipboard!</div>
-            </section>
-            
-            <div class="strength-meter" aria-label="Password strength">
-                <div class="strength-meter-fill" id="strengthMeter" aria-hidden="true"></div>
-            </div>
-            <div class="strength-text" id="strengthText" aria-live="polite"></div>
-            
-            <section class="options-section" aria-label="Password options">
-                <h2 class="section-title">
-                    <i class="fas fa-sliders-h" aria-hidden="true"></i>
-                    Customization Options
-                </h2>
-                
-                <div class="length-control">
-                    <label for="length" class="length-label">Password Length: <span id="lengthValue">12</span></label>
-                    <input type="number" class="length-input" id="length" min="6" max="32" value="12" aria-describedby="lengthDescription">
-                </div>
-                
-                <input type="range" class="length-slider" id="lengthSlider" min="6" max="32" value="12" aria-label="Password length slider">
-                <div id="lengthDescription" class="visually-hidden">Adjust the length of your password between 6 and 32 characters</div>
-                
-                <div class="options-grid">
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="uppercase" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-font option-icon" aria-hidden="true"></i>
-                            Uppercase (ABC)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="lowercase" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-font option-icon" aria-hidden="true"></i>
-                            Lowercase (abc)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="numbers" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-hashtag option-icon" aria-hidden="true"></i>
-                            Numbers (123)
-                        </div>
-                    </div>
-                    
-                    <div class="option-item">
-                        <label class="option-checkbox">
-                            <input type="checkbox" id="symbols" checked>
-                            <span class="checkmark"></span>
-                        </label>
-                        <div class="option-label">
-                            <i class="fas fa-asterisk option-icon" aria-hidden="true"></i>
-                            Symbols (#$&)
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <button class="generate-btn" id="generateBtn">
-                <i class="fas fa-sync-alt" aria-hidden="true"></i>
-                Generate Password
-            </button>
-        </header>
-        
-        <section class="history-section" aria-label="Password history">
-            <div class="history-header">
-                <h2 class="history-title">
-                    <i class="fas fa-history" aria-hidden="true"></i>
-                    Password History
-                </h2>
-                <button class="clear-btn" id="clearHistory" aria-label="Clear password history">
-                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                    Clear
+                <button type="button" class="theme-chip" data-theme="mist" aria-pressed="false">
+                    <span class="swatch swatch-mist" aria-hidden="true"></span>
+                    Mist
+                </button>
+                <button type="button" class="theme-chip" data-theme="dusk" aria-pressed="false">
+                    <span class="swatch swatch-dusk" aria-hidden="true"></span>
+                    Dusk
                 </button>
             </div>
-            <div class="password-list" id="passwordList" aria-live="polite"></div>
-        </section>
-    </div>
-    
-    <footer>
-        <p>Created with ❤️ by <a href="https://www.facebook.com/search4asraful">Md Asraful Islam</a></p>
-        <div class="social-links">
-            <a href="https://github.com/search4asraful" title="GitHub" aria-label="GitHub profile">
-                <i class="fab fa-github" aria-hidden="true"></i>
-            </a>
-            <a href="https://www.facebook.com/search4asraful" title="Facebook" aria-label="Facebook profile">
-                <i class="fab fa-facebook-f" aria-hidden="true"></i>
-            </a>
         </div>
-    </footer>
 
-    <script src="./js/script.js"></script>
+        <main class="editorial-sheet">
+            <header class="sheet-header">
+                <h1>Password Generator</h1>
+                <p class="subtitle">Create strong and secure passwords to keep your accounts safe</p>
+            </header>
+
+            <section class="specimen-block" aria-label="Generated password">
+                <div class="password-display">
+                    <input type="text" class="password-input" id="password" placeholder="Generate a password" readonly aria-label="Generated password">
+                    <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy password">
+                        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                    <div class="copy-notification" id="copyNotification" role="status" aria-live="polite">Copied to clipboard!</div>
+                </div>
+
+                <div class="strength-row">
+                    <div class="strength-meter" aria-label="Password strength">
+                        <div class="strength-meter-fill" id="strengthMeter" aria-hidden="true"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText" aria-live="polite">Strong</span>
+                </div>
+            </section>
+
+            <div class="editorial-grid">
+                <section class="options-section" aria-label="Password options">
+                    <h2 class="section-title">Customization Options</h2>
+
+                    <div class="length-block">
+                        <div class="length-control">
+                            <label for="length" class="length-label">Password Length</label>
+                            <div class="length-stepper">
+                                <button type="button" class="stepper-btn" id="lengthDecrease" aria-label="Decrease password length">−</button>
+                                <input type="number" class="length-input" id="length" min="6" max="32" value="12" aria-describedby="lengthDescription">
+                                <button type="button" class="stepper-btn" id="lengthIncrease" aria-label="Increase password length">+</button>
+                            </div>
+                        </div>
+
+                        <input type="range" class="length-slider" id="lengthSlider" min="6" max="32" value="12" aria-label="Password length slider">
+                        <div class="length-ticks" aria-hidden="true">
+                            <button type="button" class="length-tick" data-length="6">6</button>
+                            <button type="button" class="length-tick" data-length="12">12</button>
+                            <button type="button" class="length-tick" data-length="16">16</button>
+                            <button type="button" class="length-tick" data-length="24">24</button>
+                            <button type="button" class="length-tick" data-length="32">32</button>
+                        </div>
+                        <div id="lengthDescription" class="visually-hidden">Adjust the length of your password between 6 and 32 characters</div>
+                    </div>
+
+                    <div class="options-grid">
+                        <label class="option-item" for="uppercase">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Uppercase (ABC)</span>
+                        </label>
+
+                        <label class="option-item" for="lowercase">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Lowercase (abc)</span>
+                        </label>
+
+                        <label class="option-item" for="numbers">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="numbers" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Numbers (123)</span>
+                        </label>
+
+                        <label class="option-item" for="symbols">
+                            <span class="option-checkbox">
+                                <input type="checkbox" id="symbols" checked>
+                                <span class="checkmark"></span>
+                            </span>
+                            <span class="option-name">Symbols (#$&)</span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="generate-btn" id="generateBtn">
+                        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        <span>Generate Password</span>
+                    </button>
+                </section>
+
+                <aside class="history-section" aria-label="Password history">
+                    <div class="history-header">
+                        <h2 class="history-title">Password History</h2>
+                        <button type="button" class="clear-btn" id="clearHistory" aria-label="Clear password history">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="password-list" id="passwordList" aria-live="polite"></div>
+                </aside>
+            </div>
+        </main>
+
+        <section class="faq-section" aria-label="Frequently Asked Questions">
+            <h2 class="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>How does this password generator create random passwords?</summary>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>Passwords are generated directly in your browser using the Web Crypto API (<code>window.crypto.getRandomValues</code>) with rejection sampling to avoid modulo bias.</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Are my generated passwords sent to a server or stored online?</summary>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>No. Everything runs 100% client-side in your browser. Your recent 5 passwords are only saved locally in your browser's <code>localStorage</code> and can be cleared anytime.</p>
+                        </div>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What password length and character types are recommended?</summary>
+                    <div class="faq-content">
+                        <div class="faq-content-inner">
+                            <p>For most accounts, use at least 12 to 16 characters combining uppercase letters, lowercase letters, numbers, and symbols.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <footer class="colophon">
+            <p>Created with ❤️ by <a href="https://asrafulwebdev.vercel.app" target="_blank" rel="noopener noreferrer">Md Asraful Islam</a></p>
+            <div class="social-links">
+                <a href="https://github.com/search4asraful" title="GitHub" aria-label="GitHub profile">
+                    <svg class="icon-svg icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.435 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.295 24 17.805 24 12.5 24 5.87 18.63.5 12 .5z"/>
+                    </svg>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./js/script.js" defer></script>
 </body>
 </html>
