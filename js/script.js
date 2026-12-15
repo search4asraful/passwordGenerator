@@ -73,7 +73,13 @@ lengthIncrease.addEventListener("click", () => {
   setLength(clampLength(lengthInput.value) + 1);
 });
 
+const minLength = Number(lengthSlider.min) || 6;
+const maxLength = Number(lengthSlider.max) || 32;
+
 lengthTicks.forEach((tick) => {
+  const tickLength = Number(tick.dataset.length);
+  const ratio = (tickLength - minLength) / (maxLength - minLength);
+  tick.style.setProperty("--tick-ratio", ratio);
   tick.addEventListener("click", () => {
     setLength(tick.dataset.length);
   });
@@ -86,11 +92,11 @@ function setLength(raw, { syncInput = true, generate = true } = {}) {
   }
   lengthSlider.value = val;
 
-  const progress = ((val - 6) / (32 - 6)) * 100;
-  lengthSlider.style.setProperty("--slider-progress", `${progress}%`);
+  const ratio = (val - minLength) / (maxLength - minLength);
+  lengthSlider.style.setProperty("--slider-ratio", ratio);
 
-  lengthDecrease.disabled = val <= 6;
-  lengthIncrease.disabled = val >= 32;
+  lengthDecrease.disabled = val <= minLength;
+  lengthIncrease.disabled = val >= maxLength;
 
   lengthTicks.forEach((tick) => {
     tick.classList.toggle("active", Number(tick.dataset.length) === val);

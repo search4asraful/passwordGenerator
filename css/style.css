@@ -332,7 +332,7 @@ h1 {
   display: grid;
   grid-template-columns: 1.35fr 0.95fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .section-title,
@@ -346,6 +346,7 @@ h1 {
 
 /* Length Control */
 .length-block {
+  --slider-thumb-size: 15px;
   padding-bottom: 14px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border);
@@ -430,7 +431,11 @@ h1 {
 }
 
 .length-slider {
-  --slider-progress: 23.08%;
+  --slider-ratio: 0.230769;
+  --slider-progress: calc(
+    var(--slider-thumb-size) / 2 +
+    (100% - var(--slider-thumb-size)) * var(--slider-ratio)
+  );
   width: 100%;
   height: 4px;
   background: linear-gradient(
@@ -450,8 +455,9 @@ h1 {
 
 .length-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 15px;
-  height: 15px;
+  box-sizing: border-box;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
   background: var(--surface);
   border: 2px solid var(--accent);
   border-radius: 50%;
@@ -464,8 +470,9 @@ h1 {
 }
 
 .length-slider::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
+  box-sizing: border-box;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
   background: var(--surface);
   border: 2px solid var(--accent);
   border-radius: 50%;
@@ -474,22 +481,50 @@ h1 {
 }
 
 .length-ticks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: relative;
+  height: 20px;
   margin-top: 8px;
 }
 
 .length-tick {
+  position: absolute;
+  top: 0;
+  left: calc(
+    var(--slider-thumb-size) / 2 +
+    (100% - var(--slider-thumb-size)) * var(--tick-ratio, 0)
+  );
+  transform: translateX(-50%);
   background: none;
   border: none;
   padding: 2px 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.7rem;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: color 0.15s ease;
+}
+
+.length-tick[data-length="6"] {
+  --tick-ratio: 0;
+}
+
+.length-tick[data-length="12"] {
+  --tick-ratio: 0.230769;
+}
+
+.length-tick[data-length="16"] {
+  --tick-ratio: 0.384615;
+}
+
+.length-tick[data-length="24"] {
+  --tick-ratio: 0.692308;
+}
+
+.length-tick[data-length="32"] {
+  --tick-ratio: 1;
 }
 
 .length-tick:hover {
@@ -614,6 +649,8 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .history-header {
@@ -649,7 +686,8 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  height: 188px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -862,6 +900,7 @@ h1 {
   }
 
   .password-list {
+    flex: none;
     height: 150px;
   }
 }
